@@ -3,8 +3,12 @@ import type { Movie } from "../types/movie";
 
 interface MoviesHttpResponse {
   results: Movie[];
+  total_pages: number;
 }
-export const fetchMovies = async (movie: string): Promise<Movie[]> => {
+export const fetchMovies = async (
+  movie: string,
+  page: number
+): Promise<MoviesHttpResponse> => {
   const response = await axios.get<MoviesHttpResponse>(
     `https://api.themoviedb.org/3/search/movie`,
     {
@@ -13,8 +17,10 @@ export const fetchMovies = async (movie: string): Promise<Movie[]> => {
       },
       params: {
         query: movie,
+        page,
       },
     }
   );
-  return response.data.results;
+  console.log(response.data);
+  return response.data;
 };
